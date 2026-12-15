@@ -26,7 +26,7 @@ a{color:inherit}
 .wrap{width:100%;max-width:1040px;margin:0 auto;padding:0 24px}
 section{padding:72px 0}
 h1,h2,h3,p{margin:0}
-.brand{font-size:clamp(32px,9vw,56px);font-weight:500;line-height:1.4;letter-spacing:.08em;padding:16px 0 0;color:#6B3FA0}
+.brand{font-size:clamp(32px,9vw,56px);font-weight:500;line-height:1.4;letter-spacing:.08em;padding:16px 0 0}
 .hero{padding:16px 0 72px}
 .hero-photo{display:block;width:100%;aspect-ratio:3/2;max-height:70vh;object-fit:cover}
 @media (min-width:900px){.hero-photo{aspect-ratio:3/1;max-height:none}}
@@ -48,7 +48,9 @@ h2{font-size:clamp(28px,7vw,40px);font-weight:700;line-height:1.4;letter-spacing
 .card .name{font-size:18px;font-weight:700;line-height:1.5}
 .card .desc{color:var(--sub);font-size:14px;line-height:1.7}
 .card.is-today{border:2px solid var(--green)}
-.price{margin-top:24px;color:var(--sub);font-size:15px}
+.price{margin-top:32px;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px;font-size:18px}
+.price p{margin:0}
+.price strong{font-size:24px;font-weight:700;color:var(--green);margin-left:.4em}
 .info{display:flex;flex-wrap:wrap;gap:40px;margin-top:32px}
 .info dl{flex:1 1 320px;margin:0;align-content:start;display:grid;grid-template-columns:7em 1fr;gap:16px 16px}
 .info dt{font-weight:700}
@@ -123,7 +125,10 @@ footer{padding:32px 0 24px;color:var(--sub);font-size:14px;text-align:center;bor
       </div>
 
       <div class="menu-grid" id="menu-grid"></div>
-      <p class="price"><span class="tag">仮</span>価格:【仮】1,000円(税込)。ドリンク付きかどうかは未定です。</p>
+      <div class="price">
+        <p>ランチ(全メニュー共通)<strong>税込1,250円</strong></p>
+        <p>ドリンク付き<strong>＋250円</strong></p>
+      </div>
     </div>
   </section>
 
@@ -136,7 +141,7 @@ footer{padding:32px 0 24px;color:var(--sub);font-size:14px;text-align:center;bor
         <dl>
           <dt>営業時間</dt><dd>10:00〜15:00</dd>
           <dt>定休日</dt><dd>水曜日</dd>
-          <dt>住所</dt><dd>東京都サンプル区みどり町1-2-3 こもれびビル1F<br><span class="tag">仮</span>架空の住所です。実際の住所に差し替えてください。</dd>
+          <dt>住所</dt><dd>東京都サンプル区みどり町1-2-3<br>こもれびビル1F<br><span class="tag">仮</span>架空の住所です。実際の住所に差し替えてください。</dd>
         </dl>
         <figure class="map" style="margin:0">
           <svg viewBox="0 0 400 300" role="img" aria-label="Green cafeの場所を示す、架空の地図イラスト。みどり駅から歩いて3分の、こもれびビルの1階にあります。">
