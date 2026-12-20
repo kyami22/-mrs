@@ -184,6 +184,15 @@ footer{padding:32px 0 24px;color:var(--sub);font-size:14px;text-align:center;bor
 @media (min-width:700px){
   .today{grid-template-columns:minmax(0,320px) 1fr; gap:28px}
 }
+
+/* ▼ 近接・整列の手直し ▼ */
+/* 1. 料金:本日のメニューの説明に寄せる */
+.today .price{margin-top:4px}
+/* 2. トップ:写真からは離し、キャッチコピーと予約ボタンは近づけて1つのまとまりに */
+.hero-text{margin-top:40px;gap:16px}
+/* 4. トップのキャッチコピーと予約ボタン、予約欄(RESERVE)は中央そろえのまま。それ以外は左の線にそろえる */
+/* 5. スマホでは本日の欄の内側の余白をカード(20px)にそろえ、文字の左端を1本の線に */
+@media (max-width:699px){.today{padding:20px}}
 </style>
 </head>
 <body>
@@ -226,6 +235,8 @@ footer{padding:32px 0 24px;color:var(--sub);font-size:14px;text-align:center;bor
           <small id="today-date"></small>
           <strong id="today-name"></strong>
           <span id="today-desc"></span>
+          <!-- ▼ 料金:本日のメニューの説明のすぐ下に移動(近接) ▼ -->
+          <p class="price">価格:1,250円(税込)。ドリンクセットは+250円です。</p>
         </div>
       </div>
 
@@ -237,7 +248,6 @@ footer{padding:32px 0 24px;color:var(--sub);font-size:14px;text-align:center;bor
         <div class="swiper-button-next"></div>
       </div>
       <!-- ▲ メニューのスライドショーここまで ▲ -->
-      <p class="price">価格:1,250円(税込)。ドリンクセットは+250円です。</p>
     </div>
   </section>
 
@@ -250,7 +260,7 @@ footer{padding:32px 0 24px;color:var(--sub);font-size:14px;text-align:center;bor
         <dl>
           <dt>営業時間</dt><dd>10:00〜15:00</dd>
           <dt>定休日</dt><dd>水曜日</dd>
-          <dt>住所</dt><dd>東京都サンプル区みどり町1-2-3 こもれびビル1F<br><span class="tag">仮</span>架空の住所です。実際の住所に差し替えてください。</dd>
+          <dt>住所</dt><dd>東京都サンプル区みどり町1-2-3<br>こもれびビル1F<br><span class="tag">仮</span>架空の住所です。実際の住所に差し替えてください。</dd>
         </dl>
         <figure class="map" style="margin:0">
           <svg viewBox="0 0 400 300" role="img" aria-label="Green cafeの場所を示す、架空の地図イラスト。みどり駅から歩いて3分の、こもれびビルの1階にあります。">
@@ -342,6 +352,8 @@ var MENU = {
   0: {day:'日', name:'ハンバーグと彩り野菜のランチ', desc:'ジューシーなハンバーグに、野菜をたっぷり添えて。'}
 };
 var ORDER = [1,2,4,5,6,0];
+// メニューの説明文:「、」のあとで改行して表示する
+function descHtml(s){ return esc(s).replace(/、/g, '、<br>'); }
 function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 
 var now = new Date();
@@ -361,7 +373,7 @@ if (dow === 3) {
 } else {
   var m = MENU[dow];
   todayName.textContent = m.name;
-  todayDesc.innerHTML = '<span class="tag">仮</span>' + esc(m.desc);
+  todayDesc.innerHTML = '<span class="tag">仮</span>' + descHtml(m.desc);
   todayPhoto.src = IMG[dow];                              // 今日の曜日のメニュー写真(カードと同じ写真)
   todayPhoto.alt = m.name + 'の写真';
 }
@@ -374,7 +386,7 @@ grid.innerHTML = ORDER.map(function(d){
   return '<article class="swiper-slide card' + (d === dow ? ' is-today' : '') + '">' + ph +
     '<div class="body"><p class="day">' + esc(m.day) + '曜日' + (d === dow ? '(本日)' : '') + '</p>' +
     '<h3 class="name">' + esc(m.name) + '</h3>' +
-    '<p class="desc"><span class="tag">仮</span>' + esc(m.desc) + '</p></div></article>';
+    '<p class="desc"><span class="tag">仮</span>' + descHtml(m.desc) + '</p></div></article>';
 }).join('');
 
 // ▼ メニューをスライドショーにする(Swiper) ▼
