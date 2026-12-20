@@ -193,6 +193,71 @@ footer{padding:32px 0 24px;color:var(--sub);font-size:14px;text-align:center;bor
 /* 4. トップのキャッチコピーと予約ボタン、予約欄(RESERVE)は中央そろえのまま。それ以外は左の線にそろえる */
 /* 5. スマホでは本日の欄の内側の余白をカード(20px)にそろえ、文字の左端を1本の線に */
 @media (max-width:699px){.today{padding:20px}}
+
+/* ================================================================
+   ▼ 対比と反復:予約ボタンをページでいちばん目立たせる ▼
+   ・反復:ボタンの色と角丸は、下の3つの設定値だけで決める(全ボタン共通)
+   ・対比:予約ボタンだけに、ページのほかの場所で使っていない
+           くすんだテラコッタ色を使い、文字もボタンも大きくする
+   ================================================================ */
+:root{
+  --btn-bg:#9E5B45;          /* ボタンの色:くすんだテラコッタ(白い文字とのコントラスト比 5.2:1) */
+  --btn-bg-hover:#8A4C38;    /* マウスを乗せたときの色 */
+  --btn-radius:999px;        /* ボタンの角丸(両端が半円の形で統一) */
+}
+
+/* すべての予約ボタン:同じ色・同じ角丸・同じ文字の形 */
+.btn,
+.bar a{
+  background:var(--btn-bg);
+  border-radius:var(--btn-radius);
+  color:#fff;
+  font-weight:700;
+  box-shadow:0 4px 12px rgba(158,91,69,.22);   /* ほんの少し浮かせて、押せることを伝える */
+  transition:background .2s, transform .2s;
+}
+.btn:hover,
+.bar a:hover{
+  background:var(--btn-bg-hover);
+  transform:translateY(-1px);
+}
+
+/* トップの予約ボタン:ページを開いて最初に目に入るので大きく */
+.hero .btn{
+  min-height:72px;
+  max-width:420px;
+  font-size:24px;
+}
+
+/* 予約欄のボタン:ページの最後の決め手なので、いちばん大きく */
+.reserve .btn{
+  min-height:84px;
+  max-width:480px;
+  font-size:28px;
+}
+
+/* スマホ下部の予約ボタン:画面の下にいつも出るので、高さを少し増やす */
+.bar a{
+  min-height:60px;
+  font-size:20px;
+}
+
+/* スライドショーの矢印も、ボタンと同じ「丸い形」で統一。
+   色は予約ボタンと競わないよう、文字と同じ落ち着いた色に */
+.menu-slider{
+  --swiper-navigation-color:var(--ink);
+  --swiper-theme-color:var(--ink);
+}
+.menu-slider .swiper-button-prev,
+.menu-slider .swiper-button-next{
+  border-radius:var(--btn-radius);
+}
+
+@media (prefers-reduced-motion:reduce){
+  .btn,.bar a{transition:none}
+  .btn:hover,.bar a:hover{transform:none}
+}
+/* ▲ 対比と反復ここまで ▲ */
 </style>
 </head>
 <body>
