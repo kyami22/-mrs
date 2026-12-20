@@ -258,6 +258,100 @@ footer{padding:32px 0 24px;color:var(--sub);font-size:14px;text-align:center;bor
   .btn:hover,.bar a:hover{transform:none}
 }
 /* ▲ 対比と反復ここまで ▲ */
+
+/* ================================================================
+   ▼ ページ全体のデザインルール(ここだけで決める) ▼
+   色・角丸・見出しの大きさ・余白を、下の設定値に集めて全体で使い回す
+   ================================================================ */
+:root{
+  /* 角丸:大きな箱は20px、箱の中の写真は12px、小さなタグは4px、ボタンは両端が半円 */
+  --radius-box:20px;
+  --radius-inner:12px;
+  --radius-tag:4px;
+  /* (ボタンの色と角丸は、上の「対比と反復」の --btn-bg / --btn-radius で統一済み) */
+
+  /* 文字の大きさ:5段階だけを使う */
+  --fs-h1:clamp(34px,9vw,60px);     /* トップのキャッチコピー(ページでいちばん大きい見出し) */
+  --fs-h2:clamp(30px,7vw,52px);     /* 各セクションの見出し(本文の約3倍) */
+  --fs-h3:18px;                     /* 料理名などの小見出し(カードの中で1行に収まる大きさ) */
+  --fs-body:16px;                   /* 本文(中くらい) */
+  --fs-small:13px;                  /* 補足:ラベル・日付・説明・注釈(本文より小さく) */
+
+  /* 余白:決まった段階だけを使う */
+  --space-xs:8px;                   /* ラベルと見出し、見出しの中の行どうし */
+  --space-s:16px;                   /* 関係の深いもの(ボタンと注釈、表の行) */
+  --space-box:20px;                 /* 箱(本日の欄・カード)の内側 */
+  --space-m:24px;                   /* カードどうし、箱の中の写真と文字 */
+  --space-l:32px;                   /* 見出しと中身、セクションの中のまとまりどうし */
+  --space-section:clamp(56px,9vw,72px);  /* セクションの上下(スマホでは少し詰める) */
+}
+
+/* --- 角丸 --- */
+.today,
+.card,
+.map svg{border-radius:var(--radius-box)}
+.today-photo{border-radius:var(--radius-inner)}
+.tag{border-radius:var(--radius-tag)}
+
+/* --- 見出しの大きさ(見出しは大きく、本文は中くらい、補足は小さく) --- */
+h2{line-height:1.25;letter-spacing:.02em}
+.hero h1{line-height:1.3}
+.hero h1{font-size:var(--fs-h1);white-space:normal}
+/* キャッチコピーは「、」のところでだけ折り返す(狭い画面では2行になる) */
+.hero h1 .nw{display:inline-block}
+h2{font-size:var(--fs-h2)}
+.card .name,
+.today strong{font-size:var(--fs-h3);line-height:1.5}
+.sec-label,
+.today small,
+.card .day,
+.card .desc,
+.price,
+.reserve p.note,
+.map figcaption,
+footer{font-size:var(--fs-small)}
+
+/* --- セクションと中身の余白 --- */
+section{padding:var(--space-section) 0}
+.hero{padding:16px 0 var(--space-section)}
+h2{margin-top:var(--space-xs)}
+.hero-text{margin-top:var(--space-l);gap:var(--space-s)}
+.today,
+.info,
+.menu-slider{margin-top:var(--space-l)}
+.reserve .btn{margin-top:var(--space-l)}
+.reserve p.note{margin-top:var(--space-s)}
+.info{gap:var(--space-l)}
+.info dl{gap:var(--space-s)}
+.today{padding:var(--space-box);gap:var(--space-m)}
+@media (min-width:700px){.today{gap:var(--space-m)}}
+@media (max-width:699px){.today{padding:var(--space-box)}}
+.today-text{gap:var(--space-xs)}
+.today .price{margin-top:0}
+.card .body{padding:var(--space-box);gap:var(--space-xs)}
+.menu-slider:not(.swiper-initialized) .swiper-wrapper{gap:var(--space-m)}
+/* ▲ デザインルールここまで ▲ */
+
+/* 住所の「こもれびビル」の前の改行は、パソコン幅だけ。スマホ幅では改行せず続けて表示 */
+@media (max-width:699px){br.pc-only{display:none}}
+
+
+/* 料金:スマホ幅では「。」のあとで改行し、「ドリンクセットは+250円です。」を途中で切らない */
+br.sp-only{display:none}
+@media (max-width:699px){br.sp-only{display:inline}}
+.price .nw{white-space:nowrap}
+/* 営業時間の表:スマホ幅では項目名を上、内容を下に並べ、住所を1行に収める */
+@media (max-width:699px){
+  .info dl{grid-template-columns:1fr;gap:4px}
+  .info dt{font-size:var(--fs-small);color:var(--sub)}
+  .info dd{margin-bottom:var(--space-s)}
+  .info dd:last-of-type{margin-bottom:0}
+}
+
+/* 住所:途中で切れないよう「町名と番地」「ビル名」をそれぞれひとかたまりに。
+   スマホ幅では文字を少しだけ小さくして、ほとんどのスマホで1行に収める */
+.addr .nw{white-space:nowrap}
+@media (max-width:699px){.addr{font-size:15px;letter-spacing:-.01em}}
 </style>
 </head>
 <body>
@@ -280,7 +374,7 @@ footer{padding:32px 0 24px;color:var(--sub);font-size:14px;text-align:center;bor
     <div class="wrap">
       <div class="hero-text">
         <div>
-          <h1 id="top-title">午後も頑張れる、ご褒美ランチ</h1>
+          <h1 id="top-title"><span class="nw">午後も頑張れる、</span><span class="nw">ご褒美ランチ</span></h1>
         </div>
         <a class="btn" href="#reserve">LINEで予約</a>
       </div>
@@ -301,7 +395,7 @@ footer{padding:32px 0 24px;color:var(--sub);font-size:14px;text-align:center;bor
           <strong id="today-name"></strong>
           <span id="today-desc"></span>
           <!-- ▼ 料金:本日のメニューの説明のすぐ下に移動(近接) ▼ -->
-          <p class="price">価格:1,250円(税込)。ドリンクセットは+250円です。</p>
+          <p class="price">価格:1,250円(税込)。<br class="sp-only"><span class="nw">ドリンクセットは+250円です。</span></p>
         </div>
       </div>
 
@@ -325,7 +419,7 @@ footer{padding:32px 0 24px;color:var(--sub);font-size:14px;text-align:center;bor
         <dl>
           <dt>営業時間</dt><dd>10:00〜15:00</dd>
           <dt>定休日</dt><dd>水曜日</dd>
-          <dt>住所</dt><dd>東京都サンプル区みどり町1-2-3<br>こもれびビル1F<br><span class="tag">仮</span>架空の住所です。実際の住所に差し替えてください。</dd>
+          <dt>住所</dt><dd><span class="addr"><span class="nw">東京都サンプル区みどり町1-2-3</span><br class="pc-only"> <span class="nw">こもれびビル1F</span></span><br><span class="tag">仮</span>架空の住所です。実際の住所に差し替えてください。</dd>
         </dl>
         <figure class="map" style="margin:0">
           <svg viewBox="0 0 400 300" role="img" aria-label="Green cafeの場所を示す、架空の地図イラスト。みどり駅から歩いて3分の、こもれびビルの1階にあります。">
@@ -462,10 +556,10 @@ if (window.Swiper) {
     initialSlide: start < 0 ? 0 : start,
     rewind: true,                              // 最後まで行ったら最初に巻き戻す(自動再生が止まらないように)
     slidesPerView: 1.15,                       // スマホ:1枚＋次のカードを少しだけ見せる
-    spaceBetween: 16,
+    spaceBetween: 24,                          // カードどうしの間隔は、どの画面幅でも24px(--space-m と同じ)
     breakpoints: {
-      600: { slidesPerView: 2,   spaceBetween: 20 },   // 画面幅600px以上:2枚
-      900: { slidesPerView: 3,   spaceBetween: 24 }    // 画面幅900px以上:3枚
+      600: { slidesPerView: 2 },   // 画面幅600px以上:2枚
+      900: { slidesPerView: 3 }    // 画面幅900px以上:3枚
     },
     autoplay: reduceMotion ? false : { delay: 4000, pauseOnMouseEnter: true, disableOnInteraction: true },
     pagination: { el: '.menu-slider .swiper-pagination', clickable: true },
