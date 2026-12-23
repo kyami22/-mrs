@@ -418,6 +418,16 @@ br.sp-only{display:none}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 /* ▲ レイアウトここまで ▲ */
+
+/* ▼ 本日の予約状況(LINEで予約ボタンのすぐ下) ▼ */
+.seats{margin:0;font-size:var(--fs-small);color:var(--ink);text-align:center}
+.seats[hidden]{display:none}
+.seats .tag{margin-right:6px}
+.seats-num{font-size:20px;font-weight:700;margin:0 2px}
+.seats.is-full .seats-text{font-weight:700}
+.reserve .seats{margin-top:var(--space-s)}
+.reserve .note{margin-top:var(--space-xs)}
+@media (min-width:1100px){.rail .seats{text-align:right;margin-top:calc(var(--space-l) * -1 + var(--space-xs))}}
 </style>
 </head>
 <body>
@@ -446,6 +456,7 @@ br.sp-only{display:none}
   </nav>
   <p class="rail-info">10:00〜15:00<br>水曜定休</p>
   <a class="btn" href="#reserve">LINEで予約</a>
+  <p class="seats" aria-live="polite"><span class="tag">仮</span><span class="seats-text">本日の残り <strong class="seats-num">5</strong>席</span></p>
 </aside>
 <aside class="rail rail-right" aria-hidden="true">
   <p class="rail-copy">午後も頑張れる、ご褒美ランチ</p>
@@ -461,6 +472,8 @@ br.sp-only{display:none}
           <h1 id="top-title"><span class="nw">午後も頑張れる、</span><span class="nw">ご褒美ランチ</span></h1>
         </div>
         <a class="btn" href="#reserve">LINEで予約</a>
+        <!-- ▼ 本日の予約状況(残り席数)。数はJavaScriptの SEATS_LEFT で変える ▼ -->
+        <p class="seats" aria-live="polite"><span class="tag">仮</span><span class="seats-text">本日の残り <strong class="seats-num">5</strong>席</span></p>
         <!-- ▼ トップで知りたい基本情報を、ボタンのすぐ下に小さく ▼ -->
         <p class="hero-info">10:00〜15:00 ・ 水曜定休 ・ みどり駅から徒歩3分</p>
       </div>
@@ -553,6 +566,8 @@ br.sp-only{display:none}
       <p class="sec-label">RESERVE</p>
       <h2 id="reserve-title">ランチのご予約</h2>
       <a class="btn" href="#" id="line-link" aria-describedby="line-note">LINEで予約</a>
+      <!-- ▼ 本日の予約状況(残り席数) ▼ -->
+      <p class="seats" aria-live="polite"><span class="tag">仮</span><span class="seats-text">本日の残り <strong class="seats-num">5</strong>席</span></p>
       <p class="note" id="line-note"><span class="tag">仮</span>ボタンの行き先は、LINEの予約用URLができたら設定します。</p>
     </div>
   </section>
@@ -661,6 +676,25 @@ if (window.Swiper) {
   console.warn('Swiperが読み込めませんでした。<script src="...swiper-bundle.min.js"> の行を確認してください。');
 }
 // ▲ メニューのスライドショーここまで ▲
+
+// ▼ 本日の予約状況 ▼
+// 残り席数を入れてください。0 にすると「本日は満席です」と表示されます。
+// null にすると表示を消します。(今は仮の数字です。LINE予約とつなぐまでは手で書き換えます)
+var SEATS_LEFT = 5;
+(function(){
+  var boxes = document.querySelectorAll('.seats');
+  var closed = (new Date()).getDay() === 3;            // 水曜日は定休日なので表示しない
+  boxes.forEach(function(box){
+    var text = box.querySelector('.seats-text');
+    if (SEATS_LEFT === null || closed) { box.hidden = true; return; }
+    if (SEATS_LEFT <= 0) {
+      text.textContent = '本日は満席です';
+      box.classList.add('is-full');
+    } else {
+      text.innerHTML = '本日の残り <strong class="seats-num">' + Number(SEATS_LEFT) + '</strong>席';
+    }
+  });
+})();
 
 // LINEの予約用URLができたら、下の LINE_URL に入れてください(例:'https://lin.ee/xxxx')
 var LINE_URL = '';
