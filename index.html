@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Green cafe | 午後も頑張れる、ご褒美ランチ</title>
+<title>Green cafe | 緑のなかで、ほっと一息ランチ</title>
 <meta name="description" content="Green cafeの本日のランチメニュー、営業時間、アクセス。LINEでかんたん予約。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <!-- フォントの読み込み:明朝体(Noto Serif JP)とゴシック体(Noto Sans JP)の2種類 -->
@@ -271,8 +271,8 @@ footer{padding:32px 0 24px;color:var(--sub);font-size:14px;text-align:center;bor
   /* (ボタンの色と角丸は、上の「対比と反復」の --btn-bg / --btn-radius で統一済み) */
 
   /* 文字の大きさ:5段階だけを使う */
-  --fs-h1:clamp(34px,9vw,60px);     /* トップのキャッチコピー(ページでいちばん大きい見出し) */
-  --fs-h2:clamp(30px,7vw,52px);     /* 各セクションの見出し(本文の約3倍) */
+  --fs-h1:clamp(30px,7vw,46px);     /* トップのキャッチコピー(ページでいちばん大きい見出し) */
+  --fs-h2:clamp(24px,4.2vw,34px);   /* 各セクションの見出し(小さめ・細め・字間ゆったりで上品に) */
   --fs-h3:18px;                     /* 料理名などの小見出し(カードの中で1行に収まる大きさ) */
   --fs-body:16px;                   /* 本文(中くらい) */
   --fs-small:13px;                  /* 補足:ラベル・日付・説明・注釈(本文より小さく) */
@@ -440,6 +440,95 @@ br.sp-only{display:none}
   letter-spacing:.08em;
   background:#fff;
 }
+
+/* ================================================================
+   ▼ 1ヶ月の営業・ご予約状況カレンダー ▼
+   スマホ:記号だけの小さなマス / 画面幅760px以上:記号+言葉のマス
+   ================================================================ */
+#calendar-title .nw{display:inline-block}
+.cal-lead{margin:var(--space-xs) 0 0;font-size:15px;color:var(--sub)}
+.cal-lead strong{color:var(--ink)}
+.cal-nav{display:flex;align-items:center;gap:var(--space-xs);margin-top:var(--space-m)}
+.cal-arrow{width:44px;height:44px;flex:none;border-radius:var(--btn-radius);border:1px solid var(--line);background:#fff;color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+.cal-arrow:disabled{opacity:.35;cursor:default}
+.cal-arrow:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.cal-range{flex:1;margin:0;text-align:center;padding:10px 12px;border-radius:var(--btn-radius);background:var(--green-soft);font-family:"Noto Serif JP","Hiragino Mincho ProN",serif;font-size:18px;color:var(--ink)}
+.cal-legend{list-style:none;margin:var(--space-s) 0 0;padding:10px 14px;display:flex;flex-wrap:wrap;gap:6px 16px;border-radius:14px;background:var(--green-soft);font-size:var(--fs-small);color:var(--ink)}
+.cal-legend li{display:flex;align-items:center;gap:6px}
+.mk{font-weight:700;font-size:15px;line-height:1}
+.mk.ok,.cal-mark.ok{color:var(--green)}
+.mk.few,.cal-mark.few{color:var(--btn-bg)}
+.mk.full,.cal-mark.full{color:var(--ink)}
+.mk-off{display:inline-block;padding:0 5px;border:1px solid var(--line);border-radius:4px;background:#fff;font-size:12px;font-weight:700}
+.cal-month{margin-top:var(--space-s)}
+.cal-head,.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal-head span{text-align:center;font-size:12px;font-weight:700;color:var(--sub);padding:6px 0;border-radius:8px}
+.cal-head small{display:none}
+.cal-head .is-off{background:var(--green-soft);color:var(--ink)}
+.cal-grid{margin-top:4px}
+.cal-cell{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  min-height:58px;padding:5px 2px 6px;border:1px solid var(--line);border-radius:10px;background:#fff;
+  font:inherit;color:var(--ink);cursor:pointer
+}
+.cal-cell.is-blank{border:0;background:none;cursor:default}
+.cal-cell:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.cal-num{font-size:13px;font-weight:700;line-height:1.2;align-self:flex-start;padding-left:4px}
+.cal-mark{display:flex;flex-direction:column;align-items:center;font-size:17px;font-weight:700;line-height:1}
+.cal-mark small{display:none}
+.cal-dash{color:var(--line);font-size:12px}
+.cal-off{font-size:10.5px;font-weight:700;padding:1px 5px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.cal-cell.t-past{color:var(--sub);background:#fff;opacity:.55}
+.cal-cell.t-past .cal-num{font-weight:400}
+.cal-cell.t-off{background:var(--green-soft)}
+.cal-cell.is-today{border:2px solid var(--ink)}
+.cal-today-badge{display:none;position:absolute;top:4px;right:4px;padding:0 4px;border-radius:6px;background:var(--ink);color:#fff;font-size:9px;font-weight:700;line-height:1.5}   /* スマホではマスが小さいので、今日は太い枠だけで示す */
+.cal-cell.is-selected{border:2px solid var(--btn-bg);background:#FBF7F4}
+.cal-cell.is-today.is-selected{border-color:var(--ink);box-shadow:0 0 0 2px var(--btn-bg)}
+.cal-detail{
+  margin-top:var(--space-m);padding:var(--space-box);border-radius:16px;background:var(--green-soft);
+  display:flex;flex-direction:column;gap:var(--space-s)
+}
+.cal-detail p{margin:0}
+.cal-detail-date{font-family:"Noto Serif JP","Hiragino Mincho ProN",serif;font-size:22px;color:var(--ink);display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.cal-detail-sub{font-size:15px;color:var(--sub);margin-top:4px}
+.cal-pill{font-family:"Noto Sans JP","Hiragino Sans",sans-serif;font-size:13px;font-weight:700;padding:2px 12px;border-radius:var(--btn-radius);background:#fff;border:1px solid var(--line)}
+.cal-pill.ok{color:var(--green)}
+.cal-pill.few{color:var(--btn-bg)}
+.cal-pill.full,.cal-pill.off{color:var(--ink)}
+.cal-detail .cal-detail-btn{margin:0;min-height:56px;max-width:none;width:100%;font-size:18px}
+.cal-detail-btn.is-disabled{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:var(--btn-radius);background:#fff;border:1px solid var(--line);color:var(--sub);font-weight:700}
+.cal-note{margin:var(--space-s) 0 0;font-size:var(--fs-small);color:var(--sub)}
+
+/* 画面幅760px以上:マスを大きくして、記号の下に言葉も出す */
+@media (min-width:760px){
+  .cal-head,.cal-grid{gap:8px}
+  .cal-head span{font-size:14px}
+  .cal-head small{display:inline}
+  .cal-cell{min-height:84px;padding:8px 6px 10px;border-radius:14px}
+  .cal-num{font-size:15px;padding-left:4px}
+  .cal-mark{font-size:20px}
+  .cal-mark small{display:block;font-size:11px;font-weight:400;color:var(--ink);margin-top:3px}
+  .cal-off{font-size:12px;padding:2px 8px}
+  .cal-today-badge{display:block;top:8px;right:8px;font-size:11px;padding:1px 7px}
+  .cal-detail{flex-direction:row;align-items:center;justify-content:space-between}
+  .cal-detail .cal-detail-btn{width:auto;padding:0 28px;flex:none}
+  .cal-detail-btn.is-disabled{padding:0 24px}
+}
+/* ▲ カレンダーここまで ▲ */
+
+/* カレンダーはトップの予約ボタンのすぐ下に続けるので、上の余白はトップ側の余白だけにする */
+#calendar{padding-top:0}
+
+/* ▼ 見出しのスタイル(案1):小さめ・細め・字間をゆったり ▼
+   大きく太い見出しは強すぎてチラシのように見えるので、細い明朝体と余白で上品に見せる */
+h1,h2{font-weight:500}
+h2{letter-spacing:.12em;line-height:1.4;margin-top:10px}
+.hero h1{letter-spacing:.08em;line-height:1.45}
+
+/* トップの見出しの下の一文:値段と予約の手軽さ */
+.hero-sub{margin:var(--space-xs) 0 0;font-size:15px;color:var(--sub);letter-spacing:.04em;line-height:1.7}
+.hero-sub .nw{display:inline-block}
 </style>
 </head>
 <body>
@@ -447,7 +536,7 @@ br.sp-only{display:none}
 <!-- ローディング画面(約3秒で消えます)。時間を変えるときは、CSSの 2.6s と、下のscriptの 3200 を揃えて変更してください -->
 <div class="loader" id="loader" role="status" aria-label="読み込み中">
   <p class="loader-name">Green cafe</p>
-  <p class="loader-copy">午後も頑張れる、ご褒美ランチ</p>
+  <p class="loader-copy">緑のなかで、ほっと一息ランチ</p>
   <div class="loader-bar" aria-hidden="true"><span></span></div>
 </div>
 
@@ -461,6 +550,7 @@ br.sp-only{display:none}
   <nav>
     <ul class="rail-nav">
       <li><a href="#top">トップ</a></li>
+      <li><a href="#calendar">予約カレンダー</a></li>
       <li><a href="#menu">本日のメニュー</a></li>
       <li><a href="#access">場所と営業時間</a></li>
       <li><a href="#reserve">ご予約</a></li>
@@ -471,7 +561,7 @@ br.sp-only{display:none}
   <p class="seats" aria-live="polite"><span class="tag">仮</span><span class="seats-text">本日の残り <strong class="seats-num">5</strong>席</span></p>
 </aside>
 <aside class="rail rail-right" aria-hidden="true">
-  <p class="rail-copy">午後も頑張れる、ご褒美ランチ</p>
+  <p class="rail-copy">緑のなかで、ほっと一息ランチ</p>
 </aside>
 
 <main>
@@ -481,14 +571,53 @@ br.sp-only{display:none}
     <div class="wrap">
       <div class="hero-text">
         <div>
-          <h1 id="top-title"><span class="nw">午後も頑張れる、</span><span class="nw">ご褒美ランチ</span></h1>
+          <h1 id="top-title"><span class="nw">緑のなかで、</span><span class="nw">ほっと一息ランチ。</span></h1>
+          <!-- ▼ 見出しのすぐ下に、予約の手軽さを小さく ▼ -->
+          <p class="hero-sub">LINEで簡単、即時予約</p>
         </div>
         <a class="btn" href="#reserve">LINEで予約</a>
         <!-- ▼ 本日の予約状況(残り席数)。数はJavaScriptの SEATS_LEFT で変える ▼ -->
         <p class="seats" aria-live="polite"><span class="tag">仮</span><span class="seats-text">本日の残り <strong class="seats-num">5</strong>席</span></p>
-        <!-- ▼ トップで知りたい基本情報を、ボタンのすぐ下に小さく ▼ -->
-        <p class="hero-info">10:00〜15:00 ・ 水曜定休 ・ みどり駅から徒歩3分</p>
       </div>
+    </div>
+  </section>
+
+  <!-- 1.5 1ヶ月の営業・ご予約状況カレンダー:トップの予約ボタンのすぐ下 -->
+  <section id="calendar" aria-labelledby="calendar-title">
+    <div class="wrap">
+      <p class="sec-label">RESERVATION CALENDAR</p>
+      <h2 id="calendar-title">ご予約状況</h2>
+      <p class="cal-lead">営業時間 10:00〜15:00 ／ <strong>毎週水曜日は定休日</strong>です。日付を選ぶと詳細を確認できます。</p>
+
+      <!-- 月の切り替え -->
+      <div class="cal-nav">
+        <button type="button" class="cal-arrow" id="cal-prev" aria-label="前の月">‹</button>
+        <p class="cal-range" id="cal-range" aria-live="polite"></p>
+        <button type="button" class="cal-arrow" id="cal-next" aria-label="次の月">›</button>
+      </div>
+
+      <!-- 記号の見方 -->
+      <ul class="cal-legend">
+        <li><span class="mk ok">○</span>空きあり</li>
+        <li><span class="mk few">△</span>残りわずか</li>
+        <li><span class="mk full">×</span>満席</li>
+        <li><span class="mk-off">休</span>定休日(毎週水曜)</li>
+      </ul>
+
+      <!-- 曜日の見出し + 日付のマス(中身はJavaScriptで作る) -->
+      <div class="cal-month" role="grid" aria-labelledby="cal-range">
+        <div class="cal-head" role="row">
+          <span role="columnheader">日</span><span role="columnheader">月</span><span role="columnheader">火</span>
+          <span role="columnheader" class="is-off">水<small>(定休)</small></span>
+          <span role="columnheader">木</span><span role="columnheader">金</span><span role="columnheader">土</span>
+        </div>
+        <div class="cal-grid" id="cal-grid"></div>
+      </div>
+
+      <!-- 選んだ日の詳細 -->
+      <div class="cal-detail" id="cal-detail" aria-live="polite"></div>
+
+      <p class="cal-note"><span class="tag">仮</span>予約状況は仮の表示です。LINE予約とつなぐまでは、JavaScriptの RESERVE_STATUS で書き換えます。</p>
     </div>
   </section>
 
@@ -698,12 +827,7 @@ var SEATS_LEFT = 5;
   var closed = (new Date()).getDay() === 3;            // 水曜日は定休日
   boxes.forEach(function(box){
     var text = box.querySelector('.seats-text');
-    if (closed) {                                      // 水曜日:定休日のお知らせを、少し目立つ形で出す
-      var tag = box.querySelector('.tag'); if (tag) tag.remove();   // 決まった情報なので「仮」は付けない
-      text.textContent = '本日は定休日です';
-      box.classList.add('is-closed');
-      return;
-    }
+    if (closed) { box.hidden = true; return; }        // 水曜日(定休日)は表示しない(週間カレンダーで分かるため)
     if (SEATS_LEFT === null) { box.hidden = true; return; }
     if (SEATS_LEFT <= 0) {
       text.textContent = '本日は満席です';
@@ -736,9 +860,104 @@ if (LINE_URL) {
       });
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
-  ['top','menu','access','reserve'].forEach(function(id){
+  ['top','menu','calendar','access','reserve'].forEach(function(id){
     var el = document.getElementById(id); if (el) io.observe(el);
   });
+})();
+
+// ▼ 1ヶ月の営業・ご予約状況カレンダー ▼
+// 日付ごとの予約状況(仮)。'YYYY-MM-DD': '残りわずか' または '満席' と書きます。
+// 書いていない営業日は「空きあり」。今日の分は、上の SEATS_LEFT(残り席数)から自動で決まります。
+var RESERVE_STATUS = {
+  '2026-12-24': '残りわずか',
+  '2026-12-26': '残りわずか',
+  '2026-12-29': '残りわずか',
+  '2026-12-31': '満席'
+};
+(function(){
+  var grid = document.getElementById('cal-grid');
+  if (!grid) return;
+  var title = document.getElementById('cal-range');
+  var detail = document.getElementById('cal-detail');
+  var prev = document.getElementById('cal-prev');
+  var next = document.getElementById('cal-next');
+  var MAX_MONTHS = 2;                                  // 何か月先まで見られるか
+  var offset = 0;                                      // 0 = 今月
+  var today = new Date(); today.setHours(0,0,0,0);
+  var wd = ['日','月','火','水','木','金','土'];
+  var MARK = {ok:'○', few:'△', full:'×'};
+  var WORD = {ok:'空き', few:'残り', full:'満席'};
+  var LONG = {ok:'空きあり', few:'残りわずか', full:'満席'};
+  function key(d){ return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+  function jp(d){ return (d.getMonth()+1) + '月' + d.getDate() + '日(' + wd[d.getDay()] + ')'; }
+  function info(d){
+    if (d.getDay() === 3) return {type:'off'};
+    if (d < today) return {type:'past'};
+    if (+d === +today && typeof SEATS_LEFT === 'number') {
+      return {type: SEATS_LEFT <= 0 ? 'full' : (SEATS_LEFT <= 3 ? 'few' : 'ok')};
+    }
+    var v = RESERVE_STATUS[key(d)];
+    return {type: v === '満席' ? 'full' : (v === '残りわずか' ? 'few' : 'ok')};
+  }
+  // 最初に選んでおく日:今日以降で、いちばん近い予約できる日
+  var selected = new Date(today);
+  for (var n = 0; n < 14; n++) {
+    var t = info(selected).type;
+    if (t === 'ok' || t === 'few') break;
+    selected.setDate(selected.getDate() + 1);
+  }
+  function renderDetail(){
+    var d = selected, st = info(d), w = d.getDay();
+    var h = '<div class="cal-detail-text"><p class="cal-detail-date">' + jp(d);
+    if (st.type === 'ok' || st.type === 'few' || st.type === 'full') {
+      h += ' <span class="cal-pill ' + st.type + '">' + MARK[st.type] + ' ' + LONG[st.type] + '</span></p>';
+      h += '<p class="cal-detail-sub">10:00〜15:00 ／ ランチ:' + esc(MENU[w].name) + '</p></div>';
+      h += st.type === 'full'
+        ? '<span class="cal-detail-btn is-disabled">この日は満席です</span>'
+        : '<a class="btn cal-detail-btn" href="#reserve">この日でLINE予約</a>';
+    } else if (st.type === 'off') {
+      h += ' <span class="cal-pill off">定休日</span></p><p class="cal-detail-sub">毎週水曜日はお休みです</p></div>';
+    } else {
+      h += '</p><p class="cal-detail-sub">この日の予約受付は終了しました</p></div>';
+    }
+    detail.innerHTML = h;
+  }
+  function render(){
+    var first = new Date(today.getFullYear(), today.getMonth() + offset, 1);
+    var days = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+    title.textContent = first.getFullYear() + '年 ' + (first.getMonth()+1) + '月';
+    var h = '';
+    for (var b = 0; b < first.getDay(); b++) h += '<span class="cal-cell is-blank" aria-hidden="true"></span>';
+    for (var i = 1; i <= days; i++) {
+      var d = new Date(first.getFullYear(), first.getMonth(), i);
+      var st = info(d), isToday = +d === +today, isSel = +d === +selected;
+      var cls = 'cal-cell t-' + st.type + (isToday ? ' is-today' : '') + (isSel ? ' is-selected' : '');
+      var label = jp(d) + ' ' + (st.type === 'off' ? '定休日' : st.type === 'past' ? '受付終了' : LONG[st.type]);
+      h += '<button type="button" class="' + cls + '" data-day="' + i + '" aria-label="' + label + '"' + (isSel ? ' aria-pressed="true"' : ' aria-pressed="false"') + '>';
+      h += '<span class="cal-num">' + i + '</span>';
+      if (isToday) h += '<span class="cal-today-badge">本日</span>';
+      if (st.type === 'off') h += '<span class="cal-off">定休</span>';
+      else if (st.type === 'past') h += '<span class="cal-dash">—</span>';
+      else h += '<span class="cal-mark ' + st.type + '">' + MARK[st.type] + '<small>' + WORD[st.type] + '</small></span>';
+      h += '</button>';
+    }
+    grid.innerHTML = h;
+    prev.disabled = offset <= 0;
+    next.disabled = offset >= MAX_MONTHS;
+    renderDetail();
+  }
+  grid.addEventListener('click', function(e){
+    var btn = e.target.closest('.cal-cell[data-day]');
+    if (!btn) return;
+    var first = new Date(today.getFullYear(), today.getMonth() + offset, 1);
+    selected = new Date(first.getFullYear(), first.getMonth(), Number(btn.getAttribute('data-day')));
+    render();
+    var again = grid.querySelector('.cal-cell[data-day="' + btn.getAttribute('data-day') + '"]');
+    if (again) again.focus();
+  });
+  prev.addEventListener('click', function(){ if (offset > 0) { offset--; render(); } });
+  next.addEventListener('click', function(){ if (offset < MAX_MONTHS) { offset++; render(); } });
+  render();
 })();
 </script>
 </body>
