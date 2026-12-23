@@ -428,6 +428,18 @@ br.sp-only{display:none}
 .reserve .seats{margin-top:var(--space-s)}
 .reserve .note{margin-top:var(--space-xs)}
 @media (min-width:1100px){.rail .seats{text-align:right;margin-top:calc(var(--space-l) * -1 + var(--space-xs))}}
+
+/* 水曜日(定休日)のお知らせ:黒い枠で囲んで、ほかの補足より少し目立たせる */
+.seats.is-closed .seats-text{
+  display:inline-block;
+  padding:6px 18px;
+  border:1.5px solid var(--ink);
+  border-radius:var(--btn-radius);
+  font-size:15px;
+  font-weight:700;
+  letter-spacing:.08em;
+  background:#fff;
+}
 </style>
 </head>
 <body>
@@ -683,10 +695,16 @@ if (window.Swiper) {
 var SEATS_LEFT = 5;
 (function(){
   var boxes = document.querySelectorAll('.seats');
-  var closed = (new Date()).getDay() === 3;            // 水曜日は定休日なので表示しない
+  var closed = (new Date()).getDay() === 3;            // 水曜日は定休日
   boxes.forEach(function(box){
     var text = box.querySelector('.seats-text');
-    if (SEATS_LEFT === null || closed) { box.hidden = true; return; }
+    if (closed) {                                      // 水曜日:定休日のお知らせを、少し目立つ形で出す
+      var tag = box.querySelector('.tag'); if (tag) tag.remove();   // 決まった情報なので「仮」は付けない
+      text.textContent = '本日は定休日です';
+      box.classList.add('is-closed');
+      return;
+    }
+    if (SEATS_LEFT === null) { box.hidden = true; return; }
     if (SEATS_LEFT <= 0) {
       text.textContent = '本日は満席です';
       box.classList.add('is-full');
